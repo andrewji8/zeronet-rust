@@ -1,42 +1,44 @@
-ï»¿# zeronet-rust
+# zeronet-rust
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
-**ä¸€å¥è¯**ï¼šç”¨ Rust é‡å†™ ZeroNet â€”â€” ç»§æ‰¿å®ƒçš„"ç«™ç‚¹åœ°å€å°±æ˜¯å¯†é’¥"çš„å†…å®¹å¯»å€ + åŠ å¯†ç­¾åèŒƒå¼ï¼Œä½†è¡¥ä¸Š ZeroNet é•¿æœŸç¼ºå¤±çš„ Kademlia DHTã€æ­£å¼åŠ å¯†ä¼ è¾“å±‚ï¼ˆNoise-XXï¼‰ï¼Œå¹¶æ¶ˆé™¤ Python å…¨å±€ monkey-patchã€gevent éšå¼ç«æ€ã€æ— ç±»å‹ç³»ç»Ÿè¿™ä¸‰ä¸ªå·¥ç¨‹æ€§å¼±ç‚¹ã€‚
 
-**å°ç™½å‹å¥½åº¦**ï¼šæœ¬æ–‡æ¡£å‡è®¾ä½ åˆšè£…å¥½ Rust å·¥å…·é“¾ã€‚è·Ÿç€ä¸‹é¢ 4 ä¸ªä»£ç å—æ•²ï¼Œä½ å°±èƒ½çœ‹åˆ° `create-site â†’ publish â†’ blake3 â†’ download` æ•´æ¡å»ä¸­å¿ƒåŒ–é“¾è·¯è·‘é€šã€‚
+**Ò»¾ä»°**£ºÓÃ Rust ÖØĞ´ ZeroNet ¡ª¡ª ¼Ì³ĞËüµÄ"Õ¾µãµØÖ·¾ÍÊÇÃÜÔ¿"µÄÄÚÈİÑ°Ö· + ¼ÓÃÜÇ©Ãû·¶Ê½£¬µ«²¹ÉÏ ZeroNet ³¤ÆÚÈ±Ê§µÄ Kademlia DHT¡¢ÕıÊ½¼ÓÃÜ´«Êä²ã£¨Noise-XX£©£¬²¢Ïû³ı Python È«¾Ö monkey-patch¡¢gevent ÒşÊ½¾ºÌ¬¡¢ÎŞÀàĞÍÏµÍ³ÕâÈı¸ö¹¤³ÌĞÔÈõµã¡£
+
+**Ğ¡°×ÓÑºÃ¶È**£º±¾ÎÄµµ¼ÙÉèÄã¸Õ×°ºÃ Rust ¹¤¾ßÁ´¡£¸ú×ÅÏÂÃæ 4 ¸ö´úÂë¿éÇÃ£¬Äã¾ÍÄÜ¿´µ½ `create-site ¡ú publish ¡ú blake3 ¡ú download` ÕûÌõÈ¥ÖĞĞÄ»¯Á´Â·ÅÜÍ¨¡£
 
 ---
 
-## ä¸€ã€ä¸ ZeroNet çš„å·®å¼‚
+## Ò»¡¢Óë ZeroNet µÄ²îÒì
 
-| ç»´åº¦ | ZeroNetï¼ˆPythonï¼‰ | zeronet-rust |
+| Î¬¶È | ZeroNet£¨Python£© | zeronet-rust |
 |---|---|---|
-| å‘ç°æœºåˆ¶ | ä¾èµ–å¤–éƒ¨ Bittorrent trackerï¼ˆ`udp://tracker...`ï¼‰ï¼Œ**æ²¡æœ‰çœŸå® DHT** | **Kademlia DHT**ï¼ˆAmino å‚æ•°ï¼Œ`k=20 Î±=10 Î²=3`ï¼Œè‡ªå‘ç°ï¼Œprovider å¯ç» wire ä¼ æ’­ï¼‰ |
-| å¹¶å‘æ¨¡å‹ | `gevent.monkey.patch_all()` å…¨å±€ patchï¼Œéšå¼ç«æ€ | **tokio** åŸç”Ÿ asyncï¼Œé›¶å…¨å±€å‰¯ä½œç”¨ |
-| å¯†ç å­¦ | Secp256k1 + SHA-512ï¼ˆC æ‰©å±• `coincurve` æœ‰ crash é£é™©ï¼‰ | å¯é€‰ **Ed25519 + BLAKE3**ï¼ˆå¿« 3â€“5Ã—ï¼‰ï¼Œ**åŒæ—¶å®Œæ•´å…¼å®¹ Secp256k1** |
-| ä¼ è¾“å±‚ | `fakedomains` éšæœº SNIï¼ˆyahoo/amazon...ï¼‰ä¼ªè£… IP å DPI | **Noise-XX**ï¼ˆX25519 + HKDF + ChaCha20-Poly1305ï¼Œå‰å‘ä¿å¯† + åŒå‘èº«ä»½è®¤è¯ï¼‰ |
-| ç±»å‹ç³»ç»Ÿ | çº¯ Python åŠ¨æ€ç±»å‹ï¼Œ1000 è¡Œå·¨ç±» | Rust æ‰€æœ‰æƒ + æ¨¡å—è¾¹ç•Œï¼Œç¼–è¯‘æœŸæ¶ˆé™¤éšå¼å…±äº« |
-| å…¼å®¹æ€§ | â€” | **å¯è¯» / å¯å†™ç°æœ‰ ZeroNet ç«™ç‚¹**ï¼ˆSecp256k1 åŒ SHA256 ECRECOVER + base58checkï¼‰ |
+| ·¢ÏÖ»úÖÆ | ÒÀÀµÍâ²¿ Bittorrent tracker£¨`udp://tracker...`£©£¬**Ã»ÓĞÕæÊµ DHT** | **Kademlia DHT**£¨Amino ²ÎÊı£¬`k=20 ¦Á=10 ¦Â=3`£¬×Ô·¢ÏÖ£¬provider ¿É¾­ wire ´«²¥£© |
+| ²¢·¢Ä£ĞÍ | `gevent.monkey.patch_all()` È«¾Ö patch£¬ÒşÊ½¾ºÌ¬ | **tokio** Ô­Éú async£¬ÁãÈ«¾Ö¸±×÷ÓÃ |
+| ÃÜÂëÑ§ | Secp256k1 + SHA-512£¨C À©Õ¹ `coincurve` ÓĞ crash ·çÏÕ£© | ¿ÉÑ¡ **Ed25519 + BLAKE3**£¨¿ì 3¨C5¡Á£©£¬**Í¬Ê±ÍêÕû¼æÈİ Secp256k1** |
+| ´«Êä²ã | `fakedomains` Ëæ»ú SNI£¨yahoo/amazon...£©Î±×° IP ·´ DPI | **Noise-XX**£¨X25519 + HKDF + ChaCha20-Poly1305£¬Ç°Ïò±£ÃÜ + Ë«ÏòÉí·İÈÏÖ¤£© |
+| ÀàĞÍÏµÍ³ | ´¿ Python ¶¯Ì¬ÀàĞÍ£¬1000 ĞĞ¾ŞÀà | Rust ËùÓĞÈ¨ + Ä£¿é±ß½ç£¬±àÒëÆÚÏû³ıÒşÊ½¹²Ïí |
+| ¼æÈİĞÔ | ¡ª | **¿É¶Á / ¿ÉĞ´ÏÖÓĞ ZeroNet Õ¾µã**£¨Secp256k1 Ë« SHA256 ECRECOVER + base58check£© |
 
-> è®¾è®¡å‚ç…§ï¼šKademlia å‚æ•°å–è‡ª `libp2p/go-libp2p-kad-dht`ï¼ˆIPFS çš„ Amino è°ƒä¼˜å€¼ï¼‰ï¼›å†…å®¹å¯»å€èŒƒå¼å‚ç…§ Dat/Hypercoreï¼ˆEd25519 + Merkleï¼‰ï¼›ZeroNet å…¼å®¹å±‚ç²¾ç¡®å¤åˆ» `CryptBitcoin.py` / `libsecp256k1message.py` / `util/Electrum.py` çš„ç­¾åé“¾è·¯ï¼›åŠ å¯†ä¼ è¾“å±‚æŒ‰ Noise è§„èŒƒ rev34 Â§7.5 çš„ `XX` æ¨¡å¼å®ç°ï¼ˆå‚è€ƒ `flynn/noise` çš„ token åºåˆ—ï¼‰ã€‚
+> Éè¼Æ²ÎÕÕ£ºKademlia ²ÎÊıÈ¡×Ô `libp2p/go-libp2p-kad-dht`£¨IPFS µÄ Amino µ÷ÓÅÖµ£©£»ÄÚÈİÑ°Ö··¶Ê½²ÎÕÕ Dat/Hypercore£¨Ed25519 + Merkle£©£»ZeroNet ¼æÈİ²ã¾«È·¸´¿Ì `CryptBitcoin.py` / `libsecp256k1message.py` / `util/Electrum.py` µÄÇ©ÃûÁ´Â·£»¼ÓÃÜ´«Êä²ã°´ Noise ¹æ·¶ rev34 ¡ì7.5 µÄ `XX` Ä£Ê½ÊµÏÖ£¨²Î¿¼ `flynn/noise` µÄ token ĞòÁĞ£©¡£
 
 ---
 
-## äºŒã€å®‰è£…
+## ¶ş¡¢°²×°
 
-### 2.1 å‰ç½®ï¼šRust å·¥å…·é“¾
+### 2.1 Ç°ÖÃ£ºRust ¹¤¾ßÁ´
 
-éœ€è¦ **stable Rust â‰¥ 1.75**ï¼ˆ`edition = "2021"`ï¼Œæœ¬ä»“åº“æœªç”¨ä»»ä½• nightly ç‰¹æ€§ï¼‰ã€‚
+ĞèÒª **stable Rust ¡İ 1.75**£¨`edition = "2021"`£¬±¾²Ö¿âÎ´ÓÃÈÎºÎ nightly ÌØĞÔ£©¡£
 
 ```powershell
 # Windows PowerShell
 winget install Rustlang.rustup
-# æˆ– https://rustup.rs ä¸‹è½½ rustup-init.exe
+# »ò https://rustup.rs ÏÂÔØ rustup-init.exe
 rustup update stable
 ```
 
-> **é¿å‘**ï¼šWindows ç¼–è¯‘ `rusqlite`ï¼ˆ`bundled` ç‰¹æ€§ä¼šå†…åµŒ SQLite C æºç ï¼‰éœ€è¦ **Microsoft Visual C++ Build Tools**ï¼ˆMSVC å·¥å…·é“¾ï¼‰æˆ– **clang-cl**ã€‚å¦‚æœ `cargo build` æŠ¥ `linker 'link.exe' not found`ï¼Œå®‰è£… Visual Studio Build Tools åé‡å¯ç»ˆç«¯ã€‚
+> **±Ü¿Ó**£ºWindows ±àÒë `rusqlite`£¨`bundled` ÌØĞÔ»áÄÚÇ¶ SQLite C Ô´Âë£©ĞèÒª **Microsoft Visual C++ Build Tools**£¨MSVC ¹¤¾ßÁ´£©»ò **clang-cl**¡£Èç¹û `cargo build` ±¨ `linker 'link.exe' not found`£¬°²×° Visual Studio Build Tools ºóÖØÆôÖÕ¶Ë¡£
 
-### 2.2 æ‹‰ä»£ç  + ç¼–è¯‘
+### 2.2 À­´úÂë + ±àÒë
 
 ```powershell
 git clone <repo-url> zeronet-rust
@@ -44,27 +46,27 @@ cd zeronet-rust
 cargo build
 ```
 
-äº§ç‰©åœ¨ `target\debug\zeronet-rs.exe`ï¼ˆWindowsï¼‰/ `target/debug/zeronet-rs`ï¼ˆLinux/macOSï¼‰ã€‚
+²úÎïÔÚ `target\debug\zeronet-rs.exe`£¨Windows£©/ `target/debug/zeronet-rs`£¨Linux/macOS£©¡£
 
-### 2.3 éªŒè¯
+### 2.3 ÑéÖ¤
 
 ```powershell
 .\target\debug\zeronet-rs.exe help
 ```
 
-åº”æ‰“å° 5 ä¸ªå­å‘½ä»¤çš„ç”¨æ³•ã€‚
+Ó¦´òÓ¡ 5 ¸ö×ÓÃüÁîµÄÓÃ·¨¡£
 
 ---
 
-## ä¸‰ã€5 ä¸ªå­å‘½ä»¤
+## Èı¡¢5 ¸ö×ÓÃüÁî
 
-### 3.1 `create-site` â€” ç”Ÿæˆä¸€å¯¹å¯†é’¥
+### 3.1 `create-site` ¡ª Éú³ÉÒ»¶ÔÃÜÔ¿
 
 ```powershell
 .\target\debug\zeronet-rs.exe create-site
 ```
 
-è¾“å‡ºç¤ºä¾‹ï¼š
+Êä³öÊ¾Àı£º
 
 ```
 site address:  9f07ca60688c8a1b8b9237394c8aedaa54741b6b05af6a5a70573167ddf83260
@@ -72,23 +74,23 @@ private key:   67956af2671a95bd97652cb259a1da1c838539b66841bbb4e4740d6046f3a4f9
 save the private key now - you will need it to sign the site!
 ```
 
-**å…³é”®**ï¼šæŠŠ `private key` é‚£ä¸€è¡Œ**ä¿å­˜åˆ°ä¸€ä¸ªå®‰å…¨çš„åœ°æ–¹**ã€‚
-- å®ƒæ˜¯ 32 å­—èŠ‚ ed25519 ç§é’¥ï¼ˆhex è¡¨ç¤ºï¼‰ï¼Œä¸¢äº†å°±å†ä¹Ÿæ— æ³•ç”¨è¿™ä¸ªç«™ç‚¹åœ°å€ç­¾åã€‚
-- ç«™ç‚¹åœ°å€ï¼ˆ`site address`ï¼‰æ˜¯å…¬é’¥æ´¾ç”Ÿï¼Œ**å¯ä»¥å…¬å¼€**ï¼›ç§é’¥ç»å¯¹ä¸èƒ½å…¬å¼€ã€‚
+**¹Ø¼ü**£º°Ñ `private key` ÄÇÒ»ĞĞ**±£´æµ½Ò»¸ö°²È«µÄµØ·½**¡£
+- ËüÊÇ 32 ×Ö½Ú ed25519 Ë½Ô¿£¨hex ±íÊ¾£©£¬¶ªÁË¾ÍÔÙÒ²ÎŞ·¨ÓÃÕâ¸öÕ¾µãµØÖ·Ç©Ãû¡£
+- Õ¾µãµØÖ·£¨`site address`£©ÊÇ¹«Ô¿ÅÉÉú£¬**¿ÉÒÔ¹«¿ª**£»Ë½Ô¿¾ø¶Ô²»ÄÜ¹«¿ª¡£
 
-### 3.2 `publish` â€” ç­¾åå¹¶å‘å¸ƒä¸€ä¸ªç«™ç‚¹
+### 3.2 `publish` ¡ª Ç©Ãû²¢·¢²¼Ò»¸öÕ¾µã
 
 ```powershell
-# 1) å‡†å¤‡ä¸€ä¸ªç«™ç‚¹çš„ç›®å½•ï¼ˆå¯ä»¥æ˜¯ä»»æ„æ™®é€šæ–‡ä»¶å¤¹ï¼‰
+# 1) ×¼±¸Ò»¸öÕ¾µãµÄÄ¿Â¼£¨¿ÉÒÔÊÇÈÎÒâÆÕÍ¨ÎÄ¼ş¼Ğ£©
 mkdir mysite
 echo "<html><body><h1>Hello from ZeroNet-Rust</h1></body></html>" > mysite\index.html
 echo "body { background: #fff; }" > mysite\style.css
 
-# 2) ç”¨åˆšæ‰ create-site ç”Ÿæˆçš„ç§é’¥ç­¾å + è‡ªæ ¡éªŒ
+# 2) ÓÃ¸Õ²Å create-site Éú³ÉµÄË½Ô¿Ç©Ãû + ×ÔĞ£Ñé
 .\target\debug\zeronet-rs.exe publish mysite --secret 67956af2671a95bd97652cb259a1da1c838539b66841bbb4e4740d6046f3a4f9
 ```
 
-è¾“å‡ºç¤ºä¾‹ï¼š
+Êä³öÊ¾Àı£º
 
 ```
 persisted:        mysite\storage.db
@@ -96,40 +98,40 @@ persisted:        mysite\manifest.json
 site 9f07ca60... signed with 2 files; manifest self-verified
 ```
 
-`publish` åšçš„äº‹ï¼š
+`publish` ×öµÄÊÂ£º
 
-1. é€’å½’æ”¶é›† `mysite/` ä¸‹æ‰€æœ‰æ–‡ä»¶ï¼ˆ**è‡ªåŠ¨è·³è¿‡ `manifest.json` / `storage.db` ç­‰è‡ªèº«äº§ç‰©**ï¼Œä¸ä¼šæŠŠå‘å¸ƒç»“æœå†ç®—è¿›ç«™ç‚¹é‡Œï¼Œè¯¦è§ Â§5 é¿å‘ #4ï¼‰ã€‚
-2. æ¯ä¸ªæ–‡ä»¶ç®— BLAKE3 å“ˆå¸Œï¼Œæ£€æŸ¥ 15 MB å—ä¸Šé™ã€‚
-3. ç”¨ ed25519 ç§é’¥ç­¾ 112 å­—èŠ‚çš„"signable block"ï¼ˆsite_key + tree_hash + file_count + fork + modified + 24 å­—èŠ‚ä¿ç•™åŒºï¼‰ã€‚
-4. è‡ªæ ¡éªŒç­¾åï¼ˆé˜²æ­¢ç§é’¥/å…¬é’¥ä¸ä¸€è‡´å°±æŠ¥é”™ï¼‰ã€‚
-5. è½ç›˜ `manifest.json`ï¼ˆäººç±»å¯è¯»ï¼‰+ `storage.db`ï¼ˆSQLite æŒä¹…åŒ–ï¼‰ã€‚
+1. µİ¹éÊÕ¼¯ `mysite/` ÏÂËùÓĞÎÄ¼ş£¨**×Ô¶¯Ìø¹ı `manifest.json` / `storage.db` µÈ×ÔÉí²úÎï**£¬²»»á°Ñ·¢²¼½á¹ûÔÙËã½øÕ¾µãÀï£¬Ïê¼û ¡ì5 ±Ü¿Ó #4£©¡£
+2. Ã¿¸öÎÄ¼şËã BLAKE3 ¹şÏ££¬¼ì²é 15 MB ¿éÉÏÏŞ¡£
+3. ÓÃ ed25519 Ë½Ô¿Ç© 112 ×Ö½ÚµÄ"signable block"£¨site_key + tree_hash + file_count + fork + modified + 24 ×Ö½Ú±£ÁôÇø£©¡£
+4. ×ÔĞ£ÑéÇ©Ãû£¨·ÀÖ¹Ë½Ô¿/¹«Ô¿²»Ò»ÖÂ¾Í±¨´í£©¡£
+5. ÂäÅÌ `manifest.json`£¨ÈËÀà¿É¶Á£©+ `storage.db`£¨SQLite ³Ö¾Ã»¯£©¡£
 
-#### 3.2.1 `--announce`ï¼šæŠŠ provider å¹¿æ’­åˆ°ç½‘ç»œ
+#### 3.2.1 `--announce`£º°Ñ provider ¹ã²¥µ½ÍøÂç
 
 ```powershell
-# å•èŠ‚ç‚¹è‡ªéªŒï¼ˆprovider è®°å½•åªè½æœ¬åœ°ï¼Œå…¶å®ƒèŠ‚ç‚¹è¿˜æ‰¾ä¸åˆ°ï¼‰
+# µ¥½Úµã×ÔÑé£¨provider ¼ÇÂ¼Ö»Âä±¾µØ£¬ÆäËü½Úµã»¹ÕÒ²»µ½£©
 .\target\debug\zeronet-rs.exe publish mysite --secret <SECRET> --announce --max-sec 5
 
-# çœŸæ­£å¹¿æ’­ï¼šéœ€è¦ä¸€ä¸ª --bootstrap å¯¹ç«¯ï¼Œä¸”å¯¹ç«¯ä¹Ÿè·‘ç€ node / publish --announce
+# ÕæÕı¹ã²¥£ºĞèÒªÒ»¸ö --bootstrap ¶Ô¶Ë£¬ÇÒ¶Ô¶ËÒ²ÅÜ×Å node / publish --announce
 .\target\debug\zeronet-rs.exe publish mysite --secret <SECRET> --announce \
     --listen 0.0.0.0:47300 --secure-listen 0.0.0.0:47301 \
     --bootstrap 127.0.0.1:47310 --secure-bootstrap 127.0.0.1:47311 \
     --max-sec 60
 ```
 
-`--announce` å†…éƒ¨æµç¨‹ï¼šèµ·æ˜æ–‡ RPC + Noise-XX åŠ å¯†åŒç«¯å£ â†’ å¯é€‰ bootstrap å¯¹ç«¯ â†’ å¯¹æœ¬åœ° `ProvideStore` å†™ä¸€æ¡ provider è®°å½•ï¼ˆ`content_key = BLAKE3("site:" || hex(site_key))`ï¼‰â†’ ç» `provide_over_wire` / `provide_over_wire_secure` å¹¿æ’­åˆ°æ¯ä¸ªå·²çŸ¥å¯¹ç«¯ â†’ ç»§ç»­ serve `--max-sec` ç§’ã€‚
+`--announce` ÄÚ²¿Á÷³Ì£ºÆğÃ÷ÎÄ RPC + Noise-XX ¼ÓÃÜË«¶Ë¿Ú ¡ú ¿ÉÑ¡ bootstrap ¶Ô¶Ë ¡ú ¶Ô±¾µØ `ProvideStore` Ğ´Ò»Ìõ provider ¼ÇÂ¼£¨`content_key = BLAKE3("site:" || hex(site_key))`£©¡ú ¾­ `provide_over_wire` / `provide_over_wire_secure` ¹ã²¥µ½Ã¿¸öÒÑÖª¶Ô¶Ë ¡ú ¼ÌĞø serve `--max-sec` Ãë¡£
 
-> æ²¡æœ‰å¯¹ç«¯æ—¶ `--announce` ä¼šæ‰“å° `warning: no peers reachable yet; the provider record is only stored locally.`ï¼Œ**è¿™æ˜¯æ­£å¸¸è¡Œä¸º**ï¼Œä¸æ˜¯é”™è¯¯ã€‚
+> Ã»ÓĞ¶Ô¶ËÊ± `--announce` »á´òÓ¡ `warning: no peers reachable yet; the provider record is only stored locally.`£¬**ÕâÊÇÕı³£ĞĞÎª**£¬²»ÊÇ´íÎó¡£
 
-#### 3.2.2 `--wif`ï¼šZeroNet å…¼å®¹ç­¾å
+#### 3.2.2 `--wif`£ºZeroNet ¼æÈİÇ©Ãû
 
 ```powershell
 .\target\debug\zeronet-rs.exe publish mysite --wif 5K9S6dVpufGnroRgFrT6wsKiz2mJRYsC73eWDmajaHserAp3F1C
 ```
 
-è¦æ±‚ `mysite/content.json` å­˜åœ¨ï¼ˆZeroNet åŸç”Ÿçš„ç«™ç‚¹å…ƒæ•°æ®æ ¼å¼ï¼‰ã€‚äº§ç‰©æ˜¯ `mysite/content.signed.json`ï¼Œå¯ç›´æ¥è¢« ZeroNet èŠ‚ç‚¹è¯»å–ï¼ˆSecp256k1 ECRECOVER + base58check åŒ SHA256 éªŒç­¾é“¾è·¯ï¼Œå·²åœ¨ `content::compat` è·¨è¯­è¨€éªŒè¯ï¼‰ã€‚
+ÒªÇó `mysite/content.json` ´æÔÚ£¨ZeroNet Ô­ÉúµÄÕ¾µãÔªÊı¾İ¸ñÊ½£©¡£²úÎïÊÇ `mysite/content.signed.json`£¬¿ÉÖ±½Ó±» ZeroNet ½Úµã¶ÁÈ¡£¨Secp256k1 ECRECOVER + base58check Ë« SHA256 ÑéÇ©Á´Â·£¬ÒÑÔÚ `content::compat` ¿çÓïÑÔÑéÖ¤£©¡£
 
-### 3.3 `node` â€” èµ·ä¸€ä¸ªå®Œæ•´èŠ‚ç‚¹
+### 3.3 `node` ¡ª ÆğÒ»¸öÍêÕû½Úµã
 
 ```powershell
 .\target\debug\zeronet-rs.exe node .zrs-node \
@@ -139,252 +141,252 @@ site 9f07ca60... signed with 2 files; manifest self-verified
     --api 0.0.0.0:8080
 ```
 
-å‚æ•°è¯´æ˜ï¼š
+²ÎÊıËµÃ÷£º
 
-| å‚æ•° | é»˜è®¤ | ä½œç”¨ |
+| ²ÎÊı | Ä¬ÈÏ | ×÷ÓÃ |
 |---|---|---|
-| `[DIR]` | `.zrs-node` | æ•°æ®ç›®å½•ï¼ˆæ”¾ `kad.db` / `storage.db` / `noise_identity.bin`ï¼‰ |
-| `--max-sec N` | 15 | èŠ‚ç‚¹è·‘å¤šä¹…ï¼ˆæ¼”ç¤ºç”¨ï¼›`0` ä¼šç«‹åˆ»é€€å‡ºï¼‰ |
-| `--listen H:P` | éšæœº loopback | æ˜æ–‡ RPC ç›‘å¬åœ°å€ |
-| `--secure-listen H:P` | ä¸èµ· | Noise-XX åŠ å¯† RPC ç›‘å¬åœ°å€ |
-| `--api H:P` | ä¸èµ· | axum HTTP/WS API |
-| `--bootstrap H:P`ï¼ˆå¯é‡å¤ï¼‰ | â€” | æ˜æ–‡ bootstrap å¯¹ç«¯ï¼Œæ¯ 10s é‡è¯• |
-| `--secure-bootstrap H:P`ï¼ˆå¯é‡å¤ï¼‰ | â€” | åŠ å¯† bootstrap å¯¹ç«¯ |
+| `[DIR]` | `.zrs-node` | Êı¾İÄ¿Â¼£¨·Å `kad.db` / `storage.db` / `noise_identity.bin`£© |
+| `--max-sec N` | 15 | ½ÚµãÅÜ¶à¾Ã£¨ÑİÊ¾ÓÃ£»`0` »áÁ¢¿ÌÍË³ö£© |
+| `--listen H:P` | Ëæ»ú loopback | Ã÷ÎÄ RPC ¼àÌıµØÖ· |
+| `--secure-listen H:P` | ²»Æğ | Noise-XX ¼ÓÃÜ RPC ¼àÌıµØÖ· |
+| `--api H:P` | ²»Æğ | axum HTTP/WS API |
+| `--bootstrap H:P`£¨¿ÉÖØ¸´£© | ¡ª | Ã÷ÎÄ bootstrap ¶Ô¶Ë£¬Ã¿ 10s ÖØÊÔ |
+| `--secure-bootstrap H:P`£¨¿ÉÖØ¸´£© | ¡ª | ¼ÓÃÜ bootstrap ¶Ô¶Ë |
 
-`noise_identity.bin` æ˜¯èŠ‚ç‚¹çš„ X25519 èº«ä»½ï¼Œ**è·¨é‡å¯ä¿æŒä¸å˜**ï¼Œå¯ä»¥å®‰å…¨æ‹·è´åˆ°å¤‡ä»½ã€‚
+`noise_identity.bin` ÊÇ½ÚµãµÄ X25519 Éí·İ£¬**¿çÖØÆô±£³Ö²»±ä**£¬¿ÉÒÔ°²È«¿½±´µ½±¸·İ¡£
 
-### 3.4 `download` â€” ä¸‹è½½å¹¶æ ¡éªŒ
+### 3.4 `download` ¡ª ÏÂÔØ²¢Ğ£Ñé
 
 ```powershell
-# å…ˆæ‹¿åˆ°æœŸæœ›å“ˆå¸Œï¼ˆä¸¤ç§æ–¹å¼ï¼‰
-.\target\debug\zeronet-rs.exe blake3 path\to\file        # æ–¹å¼ 1ï¼šæœ¬åœ°æœ‰æ–‡ä»¶
-# æ–¹å¼ 2ï¼šç«™ç‚¹ manifest.json é‡Œå·²ç»å­˜äº†æ¯ä¸ªæ–‡ä»¶çš„ hashï¼ˆ32 å­—èŠ‚ = 64 hexï¼‰
+# ÏÈÄÃµ½ÆÚÍû¹şÏ££¨Á½ÖÖ·½Ê½£©
+.\target\debug\zeronet-rs.exe blake3 path\to\file        # ·½Ê½ 1£º±¾µØÓĞÎÄ¼ş
+# ·½Ê½ 2£ºÕ¾µã manifest.json ÀïÒÑ¾­´æÁËÃ¿¸öÎÄ¼şµÄ hash£¨32 ×Ö½Ú = 64 hex£©
 
-# å†ç”¨ç¯å¢ƒå˜é‡æŠŠæœŸæœ›å“ˆå¸Œä¼ ç»™ download
+# ÔÙÓÃ»·¾³±äÁ¿°ÑÆÚÍû¹şÏ£´«¸ø download
 $env:ZRS_EXPECTED_HASH = "80624ebc8de155d8a14d9dfa87d850764b173718cce2d841aa57144c60027429"
 .\target\debug\zeronet-rs.exe download 127.0.0.1:47300 1SITEADDR index.html
 ```
 
-`download` èµ°çš„æ˜¯ `worker::DownloadEngine`ï¼šè¿å¯¹ç«¯ â†’ æ˜æ–‡ `GetFile` RPC â†’ base64 è§£ç  â†’ BLAKE3 æ ¡éªŒ â†’ å†™ç›˜ã€‚å¦‚æœå“ˆå¸Œä¸åŒ¹é…ï¼Œ**æ–‡ä»¶ä¸ä¼šè½ç›˜**ã€‚
+`download` ×ßµÄÊÇ `worker::DownloadEngine`£ºÁ¬¶Ô¶Ë ¡ú Ã÷ÎÄ `GetFile` RPC ¡ú base64 ½âÂë ¡ú BLAKE3 Ğ£Ñé ¡ú Ğ´ÅÌ¡£Èç¹û¹şÏ£²»Æ¥Åä£¬**ÎÄ¼ş²»»áÂäÅÌ**¡£
 
-> **æ³¨æ„**ï¼š`download` é»˜è®¤èµ°**æ˜æ–‡**é€šé“ã€‚åŠ å¯†é€šé“ï¼ˆ`worker::download_via_dht_secure`ï¼‰å·²å®ç°ä½†æš‚ä¸æš´éœ²åˆ° CLIï¼ˆä¸‹ä¸€æ­¥è·¯çº¿ï¼‰ã€‚
+> **×¢Òâ**£º`download` Ä¬ÈÏ×ß**Ã÷ÎÄ**Í¨µÀ¡£¼ÓÃÜÍ¨µÀ£¨`worker::download_via_dht_secure`£©ÒÑÊµÏÖµ«Ôİ²»±©Â¶µ½ CLI£¨ÏÂÒ»²½Â·Ïß£©¡£
 
-### 3.5 `blake3` â€” ç®—ä¸€ä¸ªæ–‡ä»¶çš„å“ˆå¸Œ
+### 3.5 `blake3` ¡ª ËãÒ»¸öÎÄ¼şµÄ¹şÏ£
 
 ```powershell
 .\target\debug\zeronet-rs.exe blake3 mysite\index.html
 # 80624ebc8de155d8a14d9dfa87d850764b173718cce2d841aa57144c60027429
 ```
 
-å°±æ˜¯ `sha256sum` çš„ BLAKE3 ç‰ˆã€‚
+¾ÍÊÇ `sha256sum` µÄ BLAKE3 °æ¡£
 
 ---
 
-## å››ã€å…¨é“¾è·¯ç¤ºä¾‹ï¼ˆå°ç™½ç…§æŠ„ï¼‰
+## ËÄ¡¢È«Á´Â·Ê¾Àı£¨Ğ¡°×ÕÕ³­£©
 
-> ä»¥ä¸‹å‘½ä»¤åœ¨ **ä¸€å° Windows æœºå™¨**ä¸Šå°±èƒ½è·‘å®Œï¼Œç”¨ä¸¤ä¸ªè¿›ç¨‹æ¨¡æ‹Ÿä¸¤ä¸ªèŠ‚ç‚¹ã€‚
+> ÒÔÏÂÃüÁîÔÚ **Ò»Ì¨ Windows »úÆ÷**ÉÏ¾ÍÄÜÅÜÍê£¬ÓÃÁ½¸ö½ø³ÌÄ£ÄâÁ½¸ö½Úµã¡£
 
-### 4.1 èµ·ä¸¤ä¸ªèŠ‚ç‚¹ï¼ˆA å’Œ Bï¼‰ï¼Œè®©å®ƒä»¬äº’ç›¸å‘ç°
+### 4.1 ÆğÁ½¸ö½Úµã£¨A ºÍ B£©£¬ÈÃËüÃÇ»¥Ïà·¢ÏÖ
 
 ```powershell
-# ç»ˆç«¯ 1ï¼šèµ· A
+# ÖÕ¶Ë 1£ºÆğ A
 .\target\debug\zeronet-rs.exe node .nodeA \
     --max-sec 30 \
     --listen 127.0.0.1:47300 --secure-listen 127.0.0.1:47301 \
     --bootstrap 127.0.0.1:47310 --secure-bootstrap 127.0.0.1:47311
 
-# ç»ˆç«¯ 2ï¼šèµ· Bï¼ˆå¯¹ç§°ï¼‰
+# ÖÕ¶Ë 2£ºÆğ B£¨¶Ô³Æ£©
 .\target\debug\zeronet-rs.exe node .nodeB \
     --max-sec 30 \
     --listen 127.0.0.1:47310 --secure-listen 127.0.0.1:47311 \
     --bootstrap 127.0.0.1:47300 --secure-bootstrap 127.0.0.1:47301
 ```
 
-ç­‰å‡ ç§’ï¼Œä¸¤ä¸ªç»ˆç«¯éƒ½ä¼šæ‰“å°ï¼š
+µÈ¼¸Ãë£¬Á½¸öÖÕ¶Ë¶¼»á´òÓ¡£º
 
 ```
 [sb0] secure bootstrap ok: kad-peer ... noise-id ... at 127.0.0.1:47301
 [b0] bootstrap ok: learned peer ... at 127.0.0.1:47300
 ```
 
-æ„å‘³ç€ä¸¤ä¸ªèŠ‚ç‚¹**ç»æ˜æ–‡ + åŠ å¯†ä¸¤æ¡é€šé“**éƒ½äº’ç›¸å¯¹é½äº†ã€‚
+ÒâÎ¶×ÅÁ½¸ö½Úµã**¾­Ã÷ÎÄ + ¼ÓÃÜÁ½ÌõÍ¨µÀ**¶¼»¥Ïà¶ÔÆëÁË¡£
 
-### 4.2 A å‘å¸ƒä¸€ä¸ªç«™ç‚¹ï¼ŒB ä¸‹è½½å®ƒ
+### 4.2 A ·¢²¼Ò»¸öÕ¾µã£¬B ÏÂÔØËü
 
 ```powershell
-# A å‡†å¤‡ç«™ç‚¹
+# A ×¼±¸Õ¾µã
 mkdir .site
 echo "<h1>From A</h1>" > .site\index.html
 
-# A ç”Ÿæˆå¯†é’¥ï¼ˆä¿ç•™ private key è¾“å‡ºï¼Œä¾‹å¦‚ $secret = "6795..."ï¼‰
+# A Éú³ÉÃÜÔ¿£¨±£Áô private key Êä³ö£¬ÀıÈç $secret = "6795..."£©
 .\target\debug\zeronet-rs.exe create-site
 
-# A ç­¾å + å¹¿æ’­åˆ° B
+# A Ç©Ãû + ¹ã²¥µ½ B
 .\target\debug\zeronet-rs.exe publish .site --secret <SECRET> --announce \
     --listen 127.0.0.1:47300 --secure-listen 127.0.0.1:47301 \
     --bootstrap 127.0.0.1:47310 --secure-bootstrap 127.0.0.1:47311 \
     --max-sec 20
 ```
 
-B ç»ˆç«¯ä¼šçœ‹åˆ° A çš„ provider è®°å½•ï¼ˆ`FindProviders` å›å¤é‡Œå¸¦ A çš„ peer id + åœ°å€ï¼‰ã€‚ç„¶å B å¯ä»¥ï¼š
+B ÖÕ¶Ë»á¿´µ½ A µÄ provider ¼ÇÂ¼£¨`FindProviders` »Ø¸´Àï´ø A µÄ peer id + µØÖ·£©¡£È»ºó B ¿ÉÒÔ£º
 
 ```powershell
-# B ç®—æœŸæœ›å“ˆå¸Œï¼ˆå‡è®¾ä½ æœ¬åœ°ä¹Ÿæœ‰ä¸€ä»½ index.htmlï¼Œæˆ–è€…ä» manifest.json æ‹¿ hash å­—æ®µï¼‰
+# B ËãÆÚÍû¹şÏ££¨¼ÙÉèÄã±¾µØÒ²ÓĞÒ»·İ index.html£¬»òÕß´Ó manifest.json ÄÃ hash ×Ö¶Î£©
 $env:ZRS_EXPECTED_HASH = .\target\debug\zeronet-rs.exe blake3 .site\index.html
 .\target\debug\zeronet-rs.exe download 127.0.0.1:47300 1SITEADDR index.html
 ```
 
-`download` ä¼šè¿åˆ° A çš„æ˜æ–‡ç«¯å£ï¼ˆ47300ï¼‰å–æ–‡ä»¶ï¼ŒBLAKE3 æ ¡éªŒé€šè¿‡åæ‰å†™ç›˜åˆ° `1SITEADDR\index.html`ã€‚
+`download` »áÁ¬µ½ A µÄÃ÷ÎÄ¶Ë¿Ú£¨47300£©È¡ÎÄ¼ş£¬BLAKE3 Ğ£ÑéÍ¨¹ıºó²ÅĞ´ÅÌµ½ `1SITEADDR\index.html`¡£
 
-> çœŸæ­£çš„å…¨é“¾è·¯ï¼ˆDHT å‘ç° + åŠ å¯†ä¸‹è½½ï¼‰åœ¨ `net/tests/secure_e2e.rs::secure_download_via_dht_full_chain` é‡Œå·²ç»é›†æˆæµ‹è¯•è¿‡äº†ï¼Œè·‘ 1 æ¬¡ 0.5 ç§’ã€‚
+> ÕæÕıµÄÈ«Á´Â·£¨DHT ·¢ÏÖ + ¼ÓÃÜÏÂÔØ£©ÔÚ `net/tests/secure_e2e.rs::secure_download_via_dht_full_chain` ÀïÒÑ¾­¼¯³É²âÊÔ¹ıÁË£¬ÅÜ 1 ´Î 0.5 Ãë¡£
 
 ---
 
-## äº”ã€é¿å‘æŒ‡å—ï¼ˆå°ç™½æœ€å®¹æ˜“è¸©ï¼‰
+## Îå¡¢±Ü¿ÓÖ¸ÄÏ£¨Ğ¡°××îÈİÒ×²È£©
 
-### #1 PowerShell ç¼–ç ï¼ˆ`â€¦` å˜ä¹±ç ï¼‰
+### #1 PowerShell ±àÂë£¨`¡­` ±äÂÒÂë£©
 
-PowerShell 5.1 çš„ `Get-Content` / `Set-Content` **é»˜è®¤ç”¨ç³»ç»Ÿ ANSI ç é¡µ**ï¼ˆä¸­æ–‡ç³»ç»Ÿæ˜¯ GBKï¼‰è¯»/å†™æ–‡ä»¶ã€‚ä»»ä½•å« `â€¦`ã€ä¸­æ–‡æ³¨é‡Šã€UTF-8 å­—èŠ‚çš„å†…å®¹éƒ½ä¼šè¢«é™é»˜æŸåã€‚
+PowerShell 5.1 µÄ `Get-Content` / `Set-Content` **Ä¬ÈÏÓÃÏµÍ³ ANSI ÂëÒ³**£¨ÖĞÎÄÏµÍ³ÊÇ GBK£©¶Á/Ğ´ÎÄ¼ş¡£ÈÎºÎº¬ `¡­`¡¢ÖĞÎÄ×¢ÊÍ¡¢UTF-8 ×Ö½ÚµÄÄÚÈİ¶¼»á±»¾²Ä¬Ëğ»µ¡£
 
-**è§„åˆ™**ï¼š
-- æ”¹ Rust æºç ç”¨ .NET APIï¼š`[System.IO.File]::WriteAllText($path, $content, [System.Text.Encoding]::UTF8)`ï¼ˆæ³¨æ„æ˜¯æ—  BOM çš„ `UTF8`ï¼‰ã€‚
-- ä¸è¦æ‹¿ `Set-Content` å†™ `.rs` æ–‡ä»¶ã€‚
-- å¦‚æœ PowerShell æ§åˆ¶å°æ˜¾ç¤ºä¹±ç ï¼ˆä¾‹å¦‚ `e` æ˜¾ç¤ºæˆ `n`ï¼‰ï¼Œ**é‚£æ˜¯æ˜¾ç¤ºé—®é¢˜ï¼Œä¸ä»£è¡¨æ–‡ä»¶åäº†**â€”â€”ç”¨ç¼–è¯‘å™¨ï¼ˆ`cargo build`ï¼‰åˆ¤æ–­çœŸå€¼ã€‚
+**¹æÔò**£º
+- ¸Ä Rust Ô´ÂëÓÃ .NET API£º`[System.IO.File]::WriteAllText($path, $content, [System.Text.Encoding]::UTF8)`£¨×¢ÒâÊÇÎŞ BOM µÄ `UTF8`£©¡£
+- ²»ÒªÄÃ `Set-Content` Ğ´ `.rs` ÎÄ¼ş¡£
+- Èç¹û PowerShell ¿ØÖÆÌ¨ÏÔÊ¾ÂÒÂë£¨ÀıÈç `e` ÏÔÊ¾³É `n`£©£¬**ÄÇÊÇÏÔÊ¾ÎÊÌâ£¬²»´ú±íÎÄ¼ş»µÁË**¡ª¡ªÓÃ±àÒëÆ÷£¨`cargo build`£©ÅĞ¶ÏÕæÖµ¡£
 
-### #2 `git commit -m` é‡Œå¸¦ backtickï¼ˆPowerShell è½¬ä¹‰ï¼‰
+### #2 `git commit -m` Àï´ø backtick£¨PowerShell ×ªÒå£©
 
-PowerShell çš„ backtick æ˜¯è½¬ä¹‰ç¬¦ã€‚`-m "fix \`path\`"` è¿™ç§å†™æ³•ä¼šåƒæ‰ backtickã€‚
+PowerShell µÄ backtick ÊÇ×ªÒå·û¡£`-m "fix \`path\`"` ÕâÖÖĞ´·¨»á³Ôµô backtick¡£
 
-**è§„åˆ™**ï¼šå¤šè¡Œ commit message å†™åˆ°æ–‡ä»¶é‡Œï¼Œç”¨ `git commit -F path`ï¼š
+**¹æÔò**£º¶àĞĞ commit message Ğ´µ½ÎÄ¼şÀï£¬ÓÃ `git commit -F path`£º
 
 ```powershell
-# æŠŠ message å†™åˆ° .msg
+# °Ñ message Ğ´µ½ .msg
 git commit -F .msg
 ```
 
-### #3 ç«¯å£å†²çª
+### #3 ¶Ë¿Ú³åÍ»
 
-`--listen 47300` å¦‚æœå·²ç»è¢«å ï¼ˆä¸Šä¸€æ¬¡æ²¡ `kill` å¹²å‡€ã€æˆ–å…¶å®ƒç¨‹åºç”¨äº† 47300ï¼‰ï¼Œ`node` ä¼šç«‹åˆ» `failed to bind the inbound server` é€€å‡ºã€‚
+`--listen 47300` Èç¹ûÒÑ¾­±»Õ¼£¨ÉÏÒ»´ÎÃ» `kill` ¸É¾»¡¢»òÆäËü³ÌĞòÓÃÁË 47300£©£¬`node` »áÁ¢¿Ì `failed to bind the inbound server` ÍË³ö¡£
 
-**è§„åˆ™**ï¼š
-- ç”¨ `netstat -ano | findstr :47300` çœ‹è°å ç€ã€‚
-- æˆ–è€…å¹²è„†ä¸ä¼  `--listen`ï¼Œè®©å®ƒè‡ªåŠ¨é€‰ loopback éšæœºç«¯å£ï¼ˆè¾“å‡ºé‡Œä¼šæ˜¾ç¤ºï¼‰ã€‚
+**¹æÔò**£º
+- ÓÃ `netstat -ano | findstr :47300` ¿´Ë­Õ¼×Å¡£
+- »òÕß¸É´à²»´« `--listen`£¬ÈÃËü×Ô¶¯Ñ¡ loopback Ëæ»ú¶Ë¿Ú£¨Êä³öÀï»áÏÔÊ¾£©¡£
 
-### #4 ç«™ç‚¹ç›®å½•é‡Œåˆ«æ”¾å‘å¸ƒäº§ç‰©
+### #4 Õ¾µãÄ¿Â¼Àï±ğ·Å·¢²¼²úÎï
 
-`publish` ä¼šé€’å½’æ”¶é›† `mysite/` ä¸‹æ‰€æœ‰æ–‡ä»¶ã€‚å¦‚æœä½ æŠŠ `mysite` å½“å·¥ä½œç›®å½•ï¼Œåå¤ `publish` å‡ æ¬¡ï¼Œç›®å½•é‡Œä¼šå † `manifest.json` / `storage.db` / `content.signed.json`ã€‚**è¿™äº›æ˜¯å‘å¸ƒè¾“å‡ºï¼Œä¸è¯¥å†è¢«ç®—è¿›ç«™ç‚¹**ï¼ˆä¸‹æ¬¡ publish ç­¾åä¼šæŠŠä¸Šæ¬¡çš„äº§ç‰©ä¹Ÿç­¾è¿›å»ï¼Œå½¢æˆ"è‡ªæˆ‘åµŒå¥—"ï¼‰ã€‚
+`publish` »áµİ¹éÊÕ¼¯ `mysite/` ÏÂËùÓĞÎÄ¼ş¡£Èç¹ûÄã°Ñ `mysite` µ±¹¤×÷Ä¿Â¼£¬·´¸´ `publish` ¼¸´Î£¬Ä¿Â¼Àï»á¶Ñ `manifest.json` / `storage.db` / `content.signed.json`¡£**ÕâĞ©ÊÇ·¢²¼Êä³ö£¬²»¸ÃÔÙ±»Ëã½øÕ¾µã**£¨ÏÂ´Î publish Ç©Ãû»á°ÑÉÏ´ÎµÄ²úÎïÒ²Ç©½øÈ¥£¬ĞÎ³É"×ÔÎÒÇ¶Ì×"£©¡£
 
-`publish` å·²ç»é»˜è®¤è·³è¿‡ `PUBLISH_ARTIFACTS = ["manifest.json","storage.db","kad.db","content.signed.json","noise_identity.bin"]`ã€‚å¦‚æœä½ æƒ³åŠ å…¥ç™½åå•ï¼Œæ”¹ `src/publish.rs::PUBLISH_ARTIFACTS`ã€‚
+`publish` ÒÑ¾­Ä¬ÈÏÌø¹ı `PUBLISH_ARTIFACTS = ["manifest.json","storage.db","kad.db","content.signed.json","noise_identity.bin"]`¡£Èç¹ûÄãÏë¼ÓÈë°×Ãûµ¥£¬¸Ä `src/publish.rs::PUBLISH_ARTIFACTS`¡£
 
-### #5 å¯†é’¥ä¿å­˜
+### #5 ÃÜÔ¿±£´æ
 
-`create-site` è¾“å‡º 32 å­—èŠ‚ç§é’¥ï¼ˆhexï¼‰ã€‚**æ²¡æœ‰ä»»ä½•å¤‡ä»½æœºåˆ¶**ï¼Œä¸¢äº†å°±æ°¸è¿œæ— æ³•ç”¨è¿™ä¸ªç«™ç‚¹åœ°å€ç­¾åã€‚å»ºè®®ï¼š
+`create-site` Êä³ö 32 ×Ö½ÚË½Ô¿£¨hex£©¡£**Ã»ÓĞÈÎºÎ±¸·İ»úÖÆ**£¬¶ªÁË¾ÍÓÀÔ¶ÎŞ·¨ÓÃÕâ¸öÕ¾µãµØÖ·Ç©Ãû¡£½¨Òé£º
 
-- ç”Ÿæˆåç«‹å³å†™åˆ° `secrets/<site_address>.pem` ä¹‹ç±»çš„æ–‡ä»¶ï¼Œå¹¶çº³å…¥ä½ å¹³æ—¶çš„å¯†é’¥ç®¡ç†æµç¨‹ã€‚
-- ä¸è¦æŠŠç§é’¥ commit è¿› gitã€‚
-- å¤šæœºéƒ¨ç½²æ—¶ï¼ŒæŠŠåŒä¸€ä»½ç§é’¥åˆ†å‘åˆ°éœ€è¦ç­¾åçš„èŠ‚ç‚¹ï¼ˆç«™ç‚¹åªæœ‰ä¸€æŠŠå¯†é’¥ï¼Œæ‰€æœ‰ provider ç”¨åŒä¸€æŠŠï¼‰ã€‚
+- Éú³ÉºóÁ¢¼´Ğ´µ½ `secrets/<site_address>.pem` Ö®ÀàµÄÎÄ¼ş£¬²¢ÄÉÈëÄãÆ½Ê±µÄÃÜÔ¿¹ÜÀíÁ÷³Ì¡£
+- ²»Òª°ÑË½Ô¿ commit ½ø git¡£
+- ¶à»ú²¿ÊğÊ±£¬°ÑÍ¬Ò»·İË½Ô¿·Ö·¢µ½ĞèÒªÇ©ÃûµÄ½Úµã£¨Õ¾µãÖ»ÓĞÒ»°ÑÃÜÔ¿£¬ËùÓĞ provider ÓÃÍ¬Ò»°Ñ£©¡£
 
-### #6 `ZRS_EXPECTED_HASH` å¿…é¡»æ˜¯ 64 ä¸ª hex å­—ç¬¦
+### #6 `ZRS_EXPECTED_HASH` ±ØĞëÊÇ 64 ¸ö hex ×Ö·û
 
-`download` æ ¡éªŒæ—¶é•¿åº¦ä¸æ˜¯ 64 ç›´æ¥ `exit(2)`ã€‚ç”¨ `blake3` å­å‘½ä»¤æˆ– `manifest.json` é‡Œçš„ `files[].hash` å­—æ®µï¼ˆå·²æ˜¯ 64 hexï¼‰å–ï¼Œ**ä¸è¦**è‡ªå·±æ‰‹ç®— sha256ã€‚
+`download` Ğ£ÑéÊ±³¤¶È²»ÊÇ 64 Ö±½Ó `exit(2)`¡£ÓÃ `blake3` ×ÓÃüÁî»ò `manifest.json` ÀïµÄ `files[].hash` ×Ö¶Î£¨ÒÑÊÇ 64 hex£©È¡£¬**²»Òª**×Ô¼ºÊÖËã sha256¡£
 
-### #7 15 MB å—ä¸Šé™
+### #7 15 MB ¿éÉÏÏŞ
 
-`merkle::MAX_BLOCK_SIZE = 15 * 1024 * 1024`ï¼ˆå¯¹é½ Hypercoreï¼‰ã€‚å•ä¸ªæ–‡ä»¶ > 15 MB æ—¶ `publish` ä¼šæŠ¥ `TooLarge`ã€‚æƒ³ä¼ å¤§æ–‡ä»¶è¦ä¹ˆåˆ†ç‰‡ï¼Œè¦ä¹ˆæ”¹è¿™ä¸ªå¸¸é‡ï¼ˆä¸å»ºè®®ï¼‰ã€‚
+`merkle::MAX_BLOCK_SIZE = 15 * 1024 * 1024`£¨¶ÔÆë Hypercore£©¡£µ¥¸öÎÄ¼ş > 15 MB Ê± `publish` »á±¨ `TooLarge`¡£Ïë´«´óÎÄ¼şÒªÃ´·ÖÆ¬£¬ÒªÃ´¸ÄÕâ¸ö³£Á¿£¨²»½¨Òé£©¡£
 
-### #8 è·¨è¯­è¨€éªŒè¯è„šæœ¬ä¾èµ– Python 3.11
+### #8 ¿çÓïÑÔÑéÖ¤½Å±¾ÒÀÀµ Python 3.11
 
-`verify_rust_signed.py` åœ¨å¼€å‘å·¥ä½œåŒºï¼ˆä¸å…¥ä»“åº“ï¼‰ï¼Œéœ€è¦æœ¬æœº Python 3.11 + ZeroNet æºç  + `pip install base58`ã€‚CI ä¸è·‘è¿™ä¸ªè„šæœ¬ï¼Œåªè·‘ Rust ä¾§çš„ 52 ä¸ªæµ‹è¯•ã€‚
+`verify_rust_signed.py` ÔÚ¿ª·¢¹¤×÷Çø£¨²»Èë²Ö¿â£©£¬ĞèÒª±¾»ú Python 3.11 + ZeroNet Ô´Âë + `pip install base58`¡£CI ²»ÅÜÕâ¸ö½Å±¾£¬Ö»ÅÜ Rust ²àµÄ 52 ¸ö²âÊÔ¡£
 
 ### #9 Windows CRLF vs LF
 
-`.gitattributes` é‡Œ `text=auto`ï¼Œgit ä¼šåœ¨ checkout æ—¶æŠŠ LF è‡ªåŠ¨å˜ CRLFã€‚`git status` çœ‹åˆ°çš„ `LF will be replaced by CRLF` è­¦å‘Š**æ˜¯æ— å®³çš„**ï¼Œä¸è¦æ‰‹åŠ¨æ”¹ã€‚
+`.gitattributes` Àï `text=auto`£¬git »áÔÚ checkout Ê±°Ñ LF ×Ô¶¯±ä CRLF¡£`git status` ¿´µ½µÄ `LF will be replaced by CRLF` ¾¯¸æ**ÊÇÎŞº¦µÄ**£¬²»ÒªÊÖ¶¯¸Ä¡£
 
-### #10 `cargo audit` é¦–è·‘è¦æ‹‰ advisory DB
+### #10 `cargo audit` Ê×ÅÜÒªÀ­ advisory DB
 
-CI ç¬¬ä¸€æ¬¡è·‘ `cargo audit` ä¼šä» GitHub æ‹‰ `RustSec/advisory-db`ï¼ˆå‡ ç™¾ MBï¼‰ï¼Œå¯èƒ½æ¯”å…¶å®ƒ step æ…¢ 30â€“60 ç§’ã€‚æœ¬åœ°é¦–è·‘åŒç†ã€‚åç»­èµ° `D:\.cargo\advisory-db` ç¼“å­˜ã€‚
+CI µÚÒ»´ÎÅÜ `cargo audit` »á´Ó GitHub À­ `RustSec/advisory-db`£¨¼¸°Ù MB£©£¬¿ÉÄÜ±ÈÆäËü step Âı 30¨C60 Ãë¡£±¾µØÊ×ÅÜÍ¬Àí¡£ºóĞø×ß `D:\.cargo\advisory-db` »º´æ¡£
 
 ---
 
-## å…­ã€ç›®å½•ç»“æ„
+## Áù¡¢Ä¿Â¼½á¹¹
 
 ```
 crates/
-â”œâ”€â”€ kad       Kademlia DHT å‘ç°å±‚ï¼šè·¯ç”±è¡¨(k-bucket+LRU+IPå¤šæ ·æ€§)ã€æŸ¥è¯¢çŠ¶æ€æœºã€SQLite æŒä¹…åŒ–(RtDb)ã€
-â”‚             providerã€RT åˆ·æ–°ã€‚å‚æ•°å¯¹ç…§ Aminoã€‚
-â”œâ”€â”€ content   å†…å®¹å¯»å€å±‚ï¼šEd25519+BLAKE3 Merkle manifestï¼ˆåŸç”Ÿï¼‰ï¼Œ
-â”‚             ä»¥åŠå®Œæ•´çš„ ZeroNet å…¼å®¹å±‚ï¼ˆSecp256k1 éªŒç­¾ + ç­¾åå™¨ï¼ŒPython JSON ç²¾ç¡®åºåˆ—åŒ–ï¼‰
-â”œâ”€â”€ net       TCP ä¼ è¾“å±‚ï¼šé•¿åº¦å‰ç¼€å¸§ã€GetFile/æ¡æ‰‹ RPCã€peer å®¢æˆ·ç«¯ã€
-â”‚             DHT èµ°çº¿ï¼ˆprovide/find_providers over wire + AddressBook + bootstrapï¼‰ï¼Œ
-â”‚             ä»¥åŠ **Noise-XX åŠ å¯†é€šé“**ï¼ˆX25519 + HKDF + ChaCha20-Poly1305ï¼Œæ­£å¼å DPIï¼‰
-â”‚             + DHT èµ°çº¿çš„å®‰å…¨å˜ä½“ find_providers_over_wire_secureï¼ˆæ¯ä¸ªæŸ¥è¯¢å„èµ°ä¸€æ¬¡ Noise æ¡æ‰‹ï¼‰
-â”œâ”€â”€ storage   æœ¬åœ°å­˜å‚¨ï¼šç«™ç‚¹ç›®å½•ã€HashField ç´¢å¼•ã€store_verified(BLAKE3 æ ¡éªŒ+é˜²è·¯å¾„ç©¿è¶Š)ã€SQLite æŒä¹…åŒ–(Db)
-â”œâ”€â”€ worker    å¹¶å‘ä¸‹è½½ï¼šTaskQueueã€DownloadEngine(æœ‰ç•Œå¹¶å‘çª—å£)ã€download_and_storeã€
-â”‚             download_via_dhtï¼ˆå‘ç° provider â†’ å–æ–‡ä»¶ â†’ æ ¡éªŒ â†’ è½ç›˜ å…¨é“¾è·¯ï¼‰
-â”‚             + download_via_dht_secureï¼ˆåŒæ ·å…¨é“¾è·¯ä½†èµ° Noise åŠ å¯†é€šé“ï¼‰
-â””â”€â”€ api       axum HTTP/WS è·¯ç”±ï¼š/statusã€/sites/{site}/{path}(é˜²ç©¿è¶Š)ã€/download(DHT å…¨é“¾è·¯)ã€/ws
-src/main.rs   CLI å…¥å£ï¼šnode / create-site / publish / download / blake3 / help
-src/publish.rs ç«™ç‚¹å‘å¸ƒé€»è¾‘ï¼šcollect_files + build_site_manifest + site_content_key
+©À©¤©¤ kad       Kademlia DHT ·¢ÏÖ²ã£ºÂ·ÓÉ±í(k-bucket+LRU+IP¶àÑùĞÔ)¡¢²éÑ¯×´Ì¬»ú¡¢SQLite ³Ö¾Ã»¯(RtDb)¡¢
+©¦             provider¡¢RT Ë¢ĞÂ¡£²ÎÊı¶ÔÕÕ Amino¡£
+©À©¤©¤ content   ÄÚÈİÑ°Ö·²ã£ºEd25519+BLAKE3 Merkle manifest£¨Ô­Éú£©£¬
+©¦             ÒÔ¼°ÍêÕûµÄ ZeroNet ¼æÈİ²ã£¨Secp256k1 ÑéÇ© + Ç©ÃûÆ÷£¬Python JSON ¾«È·ĞòÁĞ»¯£©
+©À©¤©¤ net       TCP ´«Êä²ã£º³¤¶ÈÇ°×ºÖ¡¡¢GetFile/ÎÕÊÖ RPC¡¢peer ¿Í»§¶Ë¡¢
+©¦             DHT ×ßÏß£¨provide/find_providers over wire + AddressBook + bootstrap£©£¬
+©¦             ÒÔ¼° **Noise-XX ¼ÓÃÜÍ¨µÀ**£¨X25519 + HKDF + ChaCha20-Poly1305£¬ÕıÊ½·´ DPI£©
+©¦             + DHT ×ßÏßµÄ°²È«±äÌå find_providers_over_wire_secure£¨Ã¿¸ö²éÑ¯¸÷×ßÒ»´Î Noise ÎÕÊÖ£©
+©À©¤©¤ storage   ±¾µØ´æ´¢£ºÕ¾µãÄ¿Â¼¡¢HashField Ë÷Òı¡¢store_verified(BLAKE3 Ğ£Ñé+·ÀÂ·¾¶´©Ô½)¡¢SQLite ³Ö¾Ã»¯(Db)
+©À©¤©¤ worker    ²¢·¢ÏÂÔØ£ºTaskQueue¡¢DownloadEngine(ÓĞ½ç²¢·¢´°¿Ú)¡¢download_and_store¡¢
+©¦             download_via_dht£¨·¢ÏÖ provider ¡ú È¡ÎÄ¼ş ¡ú Ğ£Ñé ¡ú ÂäÅÌ È«Á´Â·£©
+©¦             + download_via_dht_secure£¨Í¬ÑùÈ«Á´Â·µ«×ß Noise ¼ÓÃÜÍ¨µÀ£©
+©¸©¤©¤ api       axum HTTP/WS Â·ÓÉ£º/status¡¢/sites/{site}/{path}(·À´©Ô½)¡¢/download(DHT È«Á´Â·)¡¢/ws
+src/main.rs   CLI Èë¿Ú£ºnode / create-site / publish / download / blake3 / help
+src/publish.rs Õ¾µã·¢²¼Âß¼­£ºcollect_files + build_site_manifest + site_content_key
 ```
 
 ---
 
-## ä¸ƒã€æµ‹è¯•ä¸ CI
+## Æß¡¢²âÊÔÓë CI
 
-### 7.1 æœ¬åœ°
+### 7.1 ±¾µØ
 
 ```powershell
-cargo fmt --all -- --check          # æ ¼å¼ï¼ˆCI ä¹Ÿè·‘ï¼‰
-cargo clippy --workspace -- -D warnings   # lintï¼ˆCI ä¹Ÿè·‘ï¼‰
+cargo fmt --all -- --check          # ¸ñÊ½£¨CI Ò²ÅÜ£©
+cargo clippy --workspace -- -D warnings   # lint£¨CI Ò²ÅÜ£©
 cargo test --workspace              # 52 tests
-cargo audit                         # ä¾›åº”é“¾å®¡è®¡ï¼ˆCI ä¹Ÿè·‘ï¼‰
+cargo audit                         # ¹©Ó¦Á´Éó¼Æ£¨CI Ò²ÅÜ£©
 ```
 
-### 7.2 CIï¼ˆ`.github/workflows/ci.yml`ï¼‰
+### 7.2 CI£¨`.github/workflows/ci.yml`£©
 
-ä¸¤ä¸ª jobï¼š
+Á½¸ö job£º
 
-| job | æ­¥éª¤ |
+| job | ²½Öè |
 |---|---|
-| `test` | `fmt --check` â†’ `clippy -D warnings` â†’ `build` â†’ `test` |
-| `security` | `cargo install cargo-audit` â†’ `cargo audit`ï¼ˆ154 ä¸ª lock ä¾èµ–å¯¹ RustSec DBï¼‰ |
+| `test` | `fmt --check` ¡ú `clippy -D warnings` ¡ú `build` ¡ú `test` |
+| `security` | `cargo install cargo-audit` ¡ú `cargo audit`£¨154 ¸ö lock ÒÀÀµ¶Ô RustSec DB£© |
 
-### 7.3 æµ‹è¯•åˆ†å¸ƒ
+### 7.3 ²âÊÔ·Ö²¼
 
-| crate | æµ‹è¯•æ•° | è¦†ç›– |
+| crate | ²âÊÔÊı | ¸²¸Ç |
 |---|---|---|
-| `kad` | 10 | `cpl`/`xor_distance` è·ç¦»åº¦é‡ã€è·¯ç”±è¡¨ IP å¤šæ ·æ€§ä¸Šé™ã€`hash_key`ã€**è·¯ç”±è¡¨ SQLite æŒä¹…åŒ– roundtrip** |
-| `content` | 18 | BLAKE3 Merkle å›ç¯ã€CPython `json.dumps` é€å­—èŠ‚ goldenã€ZeroNet å®˜æ–¹ ECRECOVER å‘é‡ã€varint åŒåˆ†æ”¯åŒ SHA256 goldenã€signâ†’recover è‡ªå›ç¯ |
-| `net` | 9 | loopback æœåŠ¡ roundtripã€**åŒèŠ‚ç‚¹ DHT over TCP**ï¼ˆäº’å‘ç° + provider äº¤æ¢ + å‘ç°â†’ä¸‹è½½å…¨é“¾è·¯ï¼‰ã€**Noise-XX åŠ å¯† roundtrip + èº«ä»½ç»‘å®š + ç¯¡æ”¹æ‹’ç» + åŠ å¯†å…¨é“¾è·¯ä¸‹è½½** |
-| `worker` | 3 | loopback çœŸå®ä¸‹è½½ï¼ˆè¿æ¥â†’GetFileâ†’base64 è§£ç â†’BLAKE3 æ ¡éªŒâ†’å†™ç›˜ï¼‰ã€æ‹’ç»é”™è¯¯å“ˆå¸Œã€æ‰¹é‡å¹¶å‘ |
-| `storage` | 2 | **HashField + SiteManifest SQLite æŒä¹…åŒ– roundtrip** |
-| `api` | 4 | `/status`ã€`/sites/{site}/{path}` é˜²è·¯å¾„ç©¿è¶Šã€`/download` æ‹’ç»é”™è¯¯å“ˆå¸Œ |
-| æ ¹ smoke | 1 | åŒçœŸå®è¿›ç¨‹ `node --bootstrap` ç»„ç½‘ï¼ˆäº’å­¦ peer + è½ç›˜ `kad.db`ï¼‰ |
-| bin å†…æµ‹è¯• | 5 | `publish` çš„ 3 ä¸ªå•å…ƒ + 2 ä¸ªé›†æˆï¼ˆå« artifact-skip å›å½’ï¼‰ |
+| `kad` | 10 | `cpl`/`xor_distance` ¾àÀë¶ÈÁ¿¡¢Â·ÓÉ±í IP ¶àÑùĞÔÉÏÏŞ¡¢`hash_key`¡¢**Â·ÓÉ±í SQLite ³Ö¾Ã»¯ roundtrip** |
+| `content` | 18 | BLAKE3 Merkle »Ø»·¡¢CPython `json.dumps` Öğ×Ö½Ú golden¡¢ZeroNet ¹Ù·½ ECRECOVER ÏòÁ¿¡¢varint Ë«·ÖÖ§Ë« SHA256 golden¡¢sign¡úrecover ×Ô»Ø»· |
+| `net` | 9 | loopback ·şÎñ roundtrip¡¢**Ë«½Úµã DHT over TCP**£¨»¥·¢ÏÖ + provider ½»»» + ·¢ÏÖ¡úÏÂÔØÈ«Á´Â·£©¡¢**Noise-XX ¼ÓÃÜ roundtrip + Éí·İ°ó¶¨ + ´Û¸Ä¾Ü¾ø + ¼ÓÃÜÈ«Á´Â·ÏÂÔØ** |
+| `worker` | 3 | loopback ÕæÊµÏÂÔØ£¨Á¬½Ó¡úGetFile¡úbase64 ½âÂë¡úBLAKE3 Ğ£Ñé¡úĞ´ÅÌ£©¡¢¾Ü¾ø´íÎó¹şÏ£¡¢ÅúÁ¿²¢·¢ |
+| `storage` | 2 | **HashField + SiteManifest SQLite ³Ö¾Ã»¯ roundtrip** |
+| `api` | 4 | `/status`¡¢`/sites/{site}/{path}` ·ÀÂ·¾¶´©Ô½¡¢`/download` ¾Ü¾ø´íÎó¹şÏ£ |
+| ¸ù smoke | 1 | Ë«ÕæÊµ½ø³Ì `node --bootstrap` ×éÍø£¨»¥Ñ§ peer + ÂäÅÌ `kad.db`£© |
+| bin ÄÚ²âÊÔ | 5 | `publish` µÄ 3 ¸öµ¥Ôª + 2 ¸ö¼¯³É£¨º¬ artifact-skip »Ø¹é£© |
 
-**åˆè®¡ 52 testsï¼Œ0 è­¦å‘Šï¼Œ0 clippy lintï¼Œcargo audit å¹²å‡€ã€‚**
+**ºÏ¼Æ 52 tests£¬0 ¾¯¸æ£¬0 clippy lint£¬cargo audit ¸É¾»¡£**
 
-### 7.4 è·¨è¯­è¨€éªŒè¯ï¼ˆéå¾ªç¯è‡ªè¯ï¼‰
+### 7.4 ¿çÓïÑÔÑéÖ¤£¨·ÇÑ­»·×ÔÖ¤£©
 
-`content` çš„å…¼å®¹æ€§ä¸æ˜¯"Rust ç­¾ Rust éªŒ"ï¼Œè€Œæ˜¯**ä¸¤ç«¯ç‹¬ç«‹å®ç°äº’éªŒ**ï¼š
+`content` µÄ¼æÈİĞÔ²»ÊÇ"Rust Ç© Rust Ñé"£¬¶øÊÇ**Á½¶Ë¶ÀÁ¢ÊµÏÖ»¥Ñé**£º
 
-- **è¯»**ï¼šZeroNet è‡ªå¸¦ `sslcrypto` çº¯ Python secp256k1 å¼•æ“ç­¾å‡ºçš„ `content.json` â†’ Rust `verify_zeronet_content` é€šè¿‡ï¼ˆè¦†ç›– 342 å­—èŠ‚é•¿ varint åˆ†æ”¯ï¼‰ã€‚
-- **å†™**ï¼šRust `ZeronetKey::sign_content` äº§å‡ºçš„ `content.json` â†’ ZeroNet `sslcrypto` å¼•æ“ recover å‡ºæ­£ç¡®åœ°å€ï¼ˆè¦†ç›–"Rust å‘å¸ƒçš„ç«™ç‚¹èƒ½è¢« ZeroNet è¯»"ï¼‰ã€‚
+- **¶Á**£ºZeroNet ×Ô´ø `sslcrypto` ´¿ Python secp256k1 ÒıÇæÇ©³öµÄ `content.json` ¡ú Rust `verify_zeronet_content` Í¨¹ı£¨¸²¸Ç 342 ×Ö½Ú³¤ varint ·ÖÖ§£©¡£
+- **Ğ´**£ºRust `ZeronetKey::sign_content` ²ú³öµÄ `content.json` ¡ú ZeroNet `sslcrypto` ÒıÇæ recover ³öÕıÈ·µØÖ·£¨¸²¸Ç"Rust ·¢²¼µÄÕ¾µãÄÜ±» ZeroNet ¶Á"£©¡£
 
-å‚è€ƒè„šæœ¬ï¼ˆéœ€æœ¬æœº Python 3.11 + ZeroNet æºç  + `pip install base58`ï¼‰ï¼š`verify_rust_signed.py` / `probe_layout.py`ï¼ˆåœ¨å¼€å‘å·¥ä½œåŒºï¼Œä¸å…¥ä»“åº“ï¼‰ã€‚
+²Î¿¼½Å±¾£¨Ğè±¾»ú Python 3.11 + ZeroNet Ô´Âë + `pip install base58`£©£º`verify_rust_signed.py` / `probe_layout.py`£¨ÔÚ¿ª·¢¹¤×÷Çø£¬²»Èë²Ö¿â£©¡£
 
 ---
 
-## å…«ã€Noise-XX ä¼ è¾“å±‚ï¼ˆæ›¿ä»£ ZeroNet fakedomainsï¼‰
+## °Ë¡¢Noise-XX ´«Êä²ã£¨Ìæ´ú ZeroNet fakedomains£©
 
-`net::secure` æŒ‰ Noise è§„èŒƒ rev34 Â§7.5 çš„ `XX` æ¨¡å¼æ‰‹å·¥å®ç°ï¼ˆX25519 + HKDF(HMAC-SHA256) + ChaCha20-Poly1305ï¼‰ï¼Œå–ä»£ ZeroNet ç”¨éšæœº SNIï¼ˆyahoo/amazonâ€¦ï¼‰ä¼ªè£… IP çš„ `fakedomains` å DPI hackï¼š
+`net::secure` °´ Noise ¹æ·¶ rev34 ¡ì7.5 µÄ `XX` Ä£Ê½ÊÖ¹¤ÊµÏÖ£¨X25519 + HKDF(HMAC-SHA256) + ChaCha20-Poly1305£©£¬È¡´ú ZeroNet ÓÃËæ»ú SNI£¨yahoo/amazon¡­£©Î±×° IP µÄ `fakedomains` ·´ DPI hack£º
 
-- **å‰å‘ä¿å¯†**ï¼šæ¯ä¼šè¯æ–°ä¸´æ—¶å¯†é’¥ï¼Œé•¿æœŸ X25519 èº«ä»½ä¸è¿›å…¥ä¼šè¯å¯†é’¥ã€‚
-- **åŒå‘è®¤è¯**ï¼šåŒæ–¹é™æ€å¯†é’¥äº’è®¤ï¼Œæ¡æ‰‹åå„è‡ªæ‹¿åˆ°å¯¹ç«¯ `NoiseIdentity`ï¼ˆhexï¼‰ã€‚
-- **AEAD å®Œæ•´å¸§**ï¼šæ¯ä¸ªåº”ç”¨å¸§éƒ½æ˜¯é•¿åº¦å‰ç¼€çš„ ChaCha20-Poly1305 å¯†æ–‡ï¼Œç¯¡æ”¹/é”™å¯†é’¥/é”™ nonce å…¨éƒ¨è¢«æ‹’ã€‚
-- **å¯æŒä¹…åŒ–èº«ä»½**ï¼š`NoiseIdentity::load_or_new` æŠŠ X25519 ç§é’¥è½åœ¨ `noise_identity.bin`ï¼Œé‡å¯ä¸å˜ã€‚
+- **Ç°Ïò±£ÃÜ**£ºÃ¿»á»°ĞÂÁÙÊ±ÃÜÔ¿£¬³¤ÆÚ X25519 Éí·İ²»½øÈë»á»°ÃÜÔ¿¡£
+- **Ë«ÏòÈÏÖ¤**£ºË«·½¾²Ì¬ÃÜÔ¿»¥ÈÏ£¬ÎÕÊÖºó¸÷×ÔÄÃµ½¶Ô¶Ë `NoiseIdentity`£¨hex£©¡£
+- **AEAD ÍêÕûÖ¡**£ºÃ¿¸öÓ¦ÓÃÖ¡¶¼ÊÇ³¤¶ÈÇ°×ºµÄ ChaCha20-Poly1305 ÃÜÎÄ£¬´Û¸Ä/´íÃÜÔ¿/´í nonce È«²¿±»¾Ü¡£
+- **¿É³Ö¾Ã»¯Éí·İ**£º`NoiseIdentity::load_or_new` °Ñ X25519 Ë½Ô¿ÂäÔÚ `noise_identity.bin`£¬ÖØÆô²»±ä¡£
 
-XX æ¶ˆæ¯åºåˆ—ï¼ˆspec Â§7.5ï¼‰ï¼š
+XX ÏûÏ¢ĞòÁĞ£¨spec ¡ì7.5£©£º
 
 ```text
 c -> e
@@ -392,45 +394,45 @@ c <- e, ee, s, se
 c -> s, se
 ```
 
-æµ‹è¯•ï¼š`aead_roundtrip_and_tamper_rejection`ï¼ˆå¯†æ–‡â‰ æ˜æ–‡ + ç¯¡æ”¹/é”™é’¥/é”™ nonce è¢«æ‹’ï¼‰ã€`dh_is_symmetric`ã€`identity_save_load_roundtrip`ï¼ˆå•å…ƒï¼‰ï¼›`secure_get_file_roundtrip`ï¼ˆåŠ å¯†å–æ–‡ä»¶ + èº«ä»½ç»‘å®šï¼‰ã€`handshake_mismatch_and_tamper_are_rejected`ã€`secure_download_via_dht_full_chain`ï¼ˆe2eï¼‰ã€‚
+²âÊÔ£º`aead_roundtrip_and_tamper_rejection`£¨ÃÜÎÄ¡ÙÃ÷ÎÄ + ´Û¸Ä/´íÔ¿/´í nonce ±»¾Ü£©¡¢`dh_is_symmetric`¡¢`identity_save_load_roundtrip`£¨µ¥Ôª£©£»`secure_get_file_roundtrip`£¨¼ÓÃÜÈ¡ÎÄ¼ş + Éí·İ°ó¶¨£©¡¢`handshake_mismatch_and_tamper_are_rejected`¡¢`secure_download_via_dht_full_chain`£¨e2e£©¡£
 
 ---
 
-## ä¹ã€å…³é”®å‚æ•°ï¼ˆå¯¹ç…§ IPFS Amino DHTï¼‰
+## ¾Å¡¢¹Ø¼ü²ÎÊı£¨¶ÔÕÕ IPFS Amino DHT£©
 
-| å‚æ•° | é»˜è®¤ | è¯´æ˜ |
+| ²ÎÊı | Ä¬ÈÏ | ËµÃ÷ |
 |---|---|---|
-| `bucket_size` (k) | 20 | æ¯ä¸ª k-bucket æœ€å¤š 20 peer |
-| `concurrency` (Î±) | 10 | åŒæ³¢æ¬¡å¹¶å‘æŸ¥è¯¢æ•°ï¼ˆ`light_node()` preset é™ä¸º 8ï¼‰ |
-| `resiliency` (Î²) | 3 | æœ€é è¿‘ç›®æ ‡ 3 ä¸ª peer å…¨å›å¤æ‰ç»“æŸ |
-| `max_record_age` | 48h | value record å­˜æ´»æ—¶é—´ |
-| `reprovide_interval` | 22h | å®šæœŸé‡æ–° Provide |
-| `rt_refresh_period` | 10min | è·¯ç”±è¡¨åˆ·æ–° |
-| `max_peers_per_ip_group` | 3 | åŒ /24 IP ç»„å…¨è¡¨ä¸Šé™ |
+| `bucket_size` (k) | 20 | Ã¿¸ö k-bucket ×î¶à 20 peer |
+| `concurrency` (¦Á) | 10 | Í¬²¨´Î²¢·¢²éÑ¯Êı£¨`light_node()` preset ½µÎª 8£© |
+| `resiliency` (¦Â) | 3 | ×î¿¿½üÄ¿±ê 3 ¸ö peer È«»Ø¸´²Å½áÊø |
+| `max_record_age` | 48h | value record ´æ»îÊ±¼ä |
+| `reprovide_interval` | 22h | ¶¨ÆÚÖØĞÂ Provide |
+| `rt_refresh_period` | 10min | Â·ÓÉ±íË¢ĞÂ |
+| `max_peers_per_ip_group` | 3 | Í¬ /24 IP ×éÈ«±íÉÏÏŞ |
 
 ---
 
-## åã€è·¯çº¿å›¾
+## Ê®¡¢Â·ÏßÍ¼
 
-- [x] é¡¹ç›®éª¨æ¶ï¼ˆ6 cratesï¼Œç¼–è¯‘ 0 è­¦å‘Šï¼‰
-- [x] Kademlia æŸ¥è¯¢çŠ¶æ€æœº + è·¯ç”±è¡¨ï¼ˆå¯¹ç…§ `go-libp2p-kad-dht`ï¼‰
-- [x] å†…å®¹å±‚ï¼šEd25519+BLAKE3 åŸç”Ÿ manifest + ZeroNet å…¼å®¹å±‚ï¼ˆè¯»ï¼‰
-- [x] ZeroNet å…¼å®¹å±‚ï¼ˆå†™ï¼‰ï¼šSecp256k1 å¯æ¢å¤ç­¾åå™¨ + è·¨è¯­è¨€éªŒè¯
-- [x] çœŸå®ä¸‹è½½é€šè·¯ï¼šTCP + GetFile RPC + BLAKE3 æ ¡éªŒ + è½ç›˜ + loopback é›†æˆæµ‹è¯•
-- [x] **SQLite æŒä¹…åŒ–ï¼ˆ`rusqlite` bundledï¼‰ï¼šHashField + SiteManifest + è·¯ç”±è¡¨ è½ç›˜ï¼Œé‡å¯ä¸ä¸¢ç´¢å¼•**
-- [x] `node` å­å‘½ä»¤æ¥é€šï¼štokio runtime + TCP ç›‘å¬ + `--bootstrap` å¤šèŠ‚ç‚¹ç»„ç½‘ + æŒä¹…åŒ–
-- [x] **DHT å®é™…èµ°çº¿ï¼š`PutValue/FindProviders/GetClosestPeers` RPC ç» TCPï¼ˆ`net::dht`ï¼‰**
-- [x] **Noise-XX åŠ å¯†ä¼ è¾“å±‚ï¼ˆX25519 + HKDF + ChaCha20-Poly1305ï¼‰ï¼š`net::secure` + `--secure-listen/--secure-bootstrap`**
-- [x] `api` çš„ axum è·¯ç”±ï¼š`/status`ã€`/sites/{site}/{path}`ï¼ˆè·¯å¾„ç©¿è¶Šé˜²æŠ¤ï¼‰ã€`/download`ï¼ˆDHT å…¨é“¾è·¯ï¼‰ã€`/ws`
-- [x] `worker` æ¥å…¥ `find_providers`ï¼ˆ`download_via_dht`ï¼‰ï¼Œ"å‘ç°â†’å–æ–‡ä»¶â†’æ ¡éªŒâ†’è½ç›˜"å…¨é“¾è·¯æ‰“é€š
-- [x] **worker åˆ‡åˆ° Noise åŠ å¯†é€šé“**ï¼š`net::dht::find_providers_over_wire_secure`ï¼ˆæ¯ä¸ªæŸ¥è¯¢å„èµ°ä¸€æ¬¡ Noise æ¡æ‰‹ï¼‰+ `worker::download_via_dht_secure`ï¼ˆ`sec_get_file` æ‹‰æ–‡ä»¶ + BLAKE3 æ ¡éªŒè½ç›˜ï¼‰ï¼›æ˜æ–‡è·¯å¾„ä¿ç•™ï¼Œæ–°å¢ 1 ä¸ª e2e æµ‹è¯•è¦†ç›–å…¨é“¾è·¯
-- [x] **site-publish CLI**ï¼š`create-site â†’ ç­¾å content.json / manifest.json â†’ ç» DHT announce provider`ï¼ˆ`src/publish.rs` + `src/main.rs::publish`ï¼‰
-- [x] **ç”Ÿäº§å°±ç»ª**ï¼š`cargo fmt --check` gate + `LICENSE`ï¼ˆMIT OR Apache-2.0ï¼‰+ `cargo audit` ä¾›åº”é“¾å®¡è®¡ + ä¿®æ‰å…¨éƒ¨ 12 ä¸ª clippy lint
+- [x] ÏîÄ¿¹Ç¼Ü£¨6 crates£¬±àÒë 0 ¾¯¸æ£©
+- [x] Kademlia ²éÑ¯×´Ì¬»ú + Â·ÓÉ±í£¨¶ÔÕÕ `go-libp2p-kad-dht`£©
+- [x] ÄÚÈİ²ã£ºEd25519+BLAKE3 Ô­Éú manifest + ZeroNet ¼æÈİ²ã£¨¶Á£©
+- [x] ZeroNet ¼æÈİ²ã£¨Ğ´£©£ºSecp256k1 ¿É»Ö¸´Ç©ÃûÆ÷ + ¿çÓïÑÔÑéÖ¤
+- [x] ÕæÊµÏÂÔØÍ¨Â·£ºTCP + GetFile RPC + BLAKE3 Ğ£Ñé + ÂäÅÌ + loopback ¼¯³É²âÊÔ
+- [x] **SQLite ³Ö¾Ã»¯£¨`rusqlite` bundled£©£ºHashField + SiteManifest + Â·ÓÉ±í ÂäÅÌ£¬ÖØÆô²»¶ªË÷Òı**
+- [x] `node` ×ÓÃüÁî½ÓÍ¨£ºtokio runtime + TCP ¼àÌı + `--bootstrap` ¶à½Úµã×éÍø + ³Ö¾Ã»¯
+- [x] **DHT Êµ¼Ê×ßÏß£º`PutValue/FindProviders/GetClosestPeers` RPC ¾­ TCP£¨`net::dht`£©**
+- [x] **Noise-XX ¼ÓÃÜ´«Êä²ã£¨X25519 + HKDF + ChaCha20-Poly1305£©£º`net::secure` + `--secure-listen/--secure-bootstrap`**
+- [x] `api` µÄ axum Â·ÓÉ£º`/status`¡¢`/sites/{site}/{path}`£¨Â·¾¶´©Ô½·À»¤£©¡¢`/download`£¨DHT È«Á´Â·£©¡¢`/ws`
+- [x] `worker` ½ÓÈë `find_providers`£¨`download_via_dht`£©£¬"·¢ÏÖ¡úÈ¡ÎÄ¼ş¡úĞ£Ñé¡úÂäÅÌ"È«Á´Â·´òÍ¨
+- [x] **worker ÇĞµ½ Noise ¼ÓÃÜÍ¨µÀ**£º`net::dht::find_providers_over_wire_secure`£¨Ã¿¸ö²éÑ¯¸÷×ßÒ»´Î Noise ÎÕÊÖ£©+ `worker::download_via_dht_secure`£¨`sec_get_file` À­ÎÄ¼ş + BLAKE3 Ğ£ÑéÂäÅÌ£©£»Ã÷ÎÄÂ·¾¶±£Áô£¬ĞÂÔö 1 ¸ö e2e ²âÊÔ¸²¸ÇÈ«Á´Â·
+- [x] **site-publish CLI**£º`create-site ¡ú Ç©Ãû content.json / manifest.json ¡ú ¾­ DHT announce provider`£¨`src/publish.rs` + `src/main.rs::publish`£©
+- [x] **Éú²ú¾ÍĞ÷**£º`cargo fmt --check` gate + `LICENSE`£¨MIT OR Apache-2.0£©+ `cargo audit` ¹©Ó¦Á´Éó¼Æ + ĞŞµôÈ«²¿ 12 ¸ö clippy lint
 
-**å…¨éƒ¨è·¯çº¿å›¾é¡¹å·²å‹¾å®Œã€‚**
+**È«²¿Â·ÏßÍ¼ÏîÒÑ¹´Íê¡£**
 
 ---
 
-## åä¸€ã€è®¸å¯
+## Ê®Ò»¡¢Ğí¿É
 
-`MIT OR Apache-2.0`ï¼ˆ`Cargo.toml` é‡Œ `license = "MIT OR Apache-2.0"`ï¼Œå¯¹åº” `LICENSE` æ–‡ä»¶ï¼‰ã€‚
+`MIT OR Apache-2.0`£¨`Cargo.toml` Àï `license = "MIT OR Apache-2.0"`£¬¶ÔÓ¦ `LICENSE` ÎÄ¼ş£©¡£
